@@ -4,7 +4,7 @@
 
 ## Obiectiv
 
-Studenții vor explica rolul feedbackului.
+La finalul seminarului, studenții vor transforma un comentariu general într-o sugestie concretă de îmbunătățire și vor explica de ce au ales acea formulare.
 
 ## Situație de lucru
 
@@ -21,6 +21,7 @@ Un elev a redactat un răspuns la o cerință de argumentare. Profesorul îi spu
 
 - [ ] Am identificat o limită a feedbackului inițial.
 - [ ] Am formulat un răspuns alternativ.
+- [ ] Am formulat o sugestie concretă de îmbunătățire.
 
 ## Reper bibliografic
 
