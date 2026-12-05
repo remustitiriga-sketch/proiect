@@ -26,3 +26,7 @@ Un elev a redactat un răspuns la o cerință de argumentare. Profesorul îi spu
 ## Reper bibliografic
 
 Hattie, J. & Timperley, H. (2007). *The Power of Feedback*. Review of Educational Research, 77(1), 81–112. [DOI](https://doi.org/10.3102/003465430298487).
+
+## Întrebare de reflecție
+
+Ce ar putea face elevul imediat după ce primește feedbackul formulat de dumneavoastră?
