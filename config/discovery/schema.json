@@ -1,0 +1,49 @@
+{
+  "websiteType": "WebSite",
+  "pageType": "WebPage",
+  "authorType": "Person",
+  "publisherType": "Organization",
+  "resourceTypes": {
+    "workshop": {
+      "@type": "LearningResource",
+      "learningResourceType": "Atelier practic",
+      "educationalUse": "Formarea cadrelor didactice",
+      "timeRequired": "PT2H30M"
+    },
+    "presentation": {
+      "@type": "LearningResource",
+      "learningResourceType": "Prezentare didactică",
+      "educationalUse": "Formare profesională"
+    },
+    "reading": {
+      "@type": "LearningResource",
+      "learningResourceType": "Suport de curs",
+      "educationalUse": "Studiu individual"
+    },
+    "guide": {
+      "@type": "LearningResource",
+      "learningResourceType": "Ghid didactic"
+    },
+    "exercise": {
+      "@type": "LearningResource",
+      "learningResourceType": "Exercițiu practic"
+    },
+    "template": {
+      "@type": "LearningResource",
+      "learningResourceType": "Model didactic"
+    },
+    "project": {
+      "@type": "LearningResource",
+      "learningResourceType": "Proiect de aprofundare"
+    },
+    "resource": {
+      "@type": "LearningResource",
+      "learningResourceType": "Resursă educațională"
+    }
+  },
+  "collectionPageType": "CollectionPage",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "teacher"
+  }
+}

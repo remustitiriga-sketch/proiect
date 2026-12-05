@@ -1,0 +1,107 @@
+name: GitHub Pages — production and PR previews
+
+on:
+  push:
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed, ready_for_review, converted_to_draft]
+  workflow_dispatch:
+
+permissions: {}
+
+# Every run rebuilds the entire site from the current default branch and open PRs.
+# Pending runs may be coalesced without losing any preview.
+concurrency:
+  # Ignored events must not cancel pending authorized publications.
+  group: >-
+    ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+    (github.event_name != 'pull_request_target' ||
+      (github.event.pull_request.head.repo.id == github.event.repository.id &&
+       github.event.pull_request.base.ref == github.event.repository.default_branch &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))) &&
+      'pages-aggregate' || format('pages-ignored-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Evaluate before assigning a runner; a fork never reaches checkout.
+    if: >-
+      ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name != 'pull_request_target' ||
+        (github.event.pull_request.head.repo.id == github.event.repository.id &&
+         github.event.pull_request.base.ref == github.event.repository.default_branch &&
+         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      authorized: ${{ steps.authorize.outputs.authorized }}
+      manifest: ${{ steps.build.outputs.manifest }}
+    steps:
+      - name: Checkout trusted default branch only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Verify effective write permission
+        id: authorize
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 tools/pages_preview.py authorize
+      - name: Assemble production and Markdown/raster previews
+        if: steps.authorize.outputs.authorized == 'true'
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python3 tools/pages_preview.py build --output "$RUNNER_TEMP/pages-site"
+      - name: Upload aggregate site
+        if: steps.authorize.outputs.authorized == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages-site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.authorized == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy production and previews atomically
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [build, deploy]
+    if: needs.build.outputs.authorized == 'true' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout trusted notification script
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Update one comment per pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PREVIEW_MANIFEST: ${{ needs.build.outputs.manifest }}
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python3 tools/pages_preview.py notify

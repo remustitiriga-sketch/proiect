@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "fullText": true,
+  "summary": "Atelier practic de GitHub pentru cadre didactice, fără programare. Resurse pentru versionarea, revizuirea colegială și publicarea materialelor didactice, cu Markdown și AI.",
+  "includeKinds": [
+    "workshop",
+    "presentation",
+    "reading",
+    "guide",
+    "catalog",
+    "exercise",
+    "template",
+    "project",
+    "resource"
+  ],
+  "excludeSourceComments": true
+}

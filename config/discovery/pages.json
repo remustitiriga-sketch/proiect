@@ -1,0 +1,68 @@
+{
+  "pages": {
+    "index.html": {
+      "title": "GitHub pentru educație – atelier și resurse didactice | CDA 2026 UVT",
+      "name": "Introducere în utilizarea GitHub pentru educație",
+      "description": "Atelier practic pentru cadre didactice la CDA 2026, UVT: învățați GitHub, Markdown, versionarea, colaborarea, publicarea și utilizarea AI în educație, fără programare.",
+      "kind": "workshop"
+    },
+    "prezentare/index.html": {
+      "title": "Prezentarea atelierului GitHub pentru educație | CDA 2026 UVT",
+      "name": "Introducere în utilizarea GitHub pentru educație – prezentare interactivă",
+      "description": "Prezentare interactivă pentru cadre didactice: Git, Markdown, revizuire colegială, GitHub Education, Copilot, GitHub Pages și AI.",
+      "kind": "presentation",
+      "source": "docs/prezentare/slide-uri.md",
+      "reading": "prezentare/text/index.html"
+    },
+    "prezentare/seminar-exemplu.html": {
+      "title": "Feedbackul care ajută elevul să învețe – prezentare de seminar",
+      "name": "Feedbackul care ajută elevul să învețe",
+      "description": "Exemplu de prezentare HTML editabilă pentru formarea psihopedagogică: feedback descriptiv, evaluare formativă și activități în perechi.",
+      "kind": "presentation",
+      "source": "docs/prezentare/seminar-exemplu.md",
+      "reading": "prezentare/seminar-text/index.html"
+    },
+    "seminar/index.html": {
+      "title": "Ghid de seminar – evaluarea formativă și feedback",
+      "name": "Ghid de seminar – evaluarea formativă",
+      "description": "Ghid didactic demonstrativ pentru DPPD: evaluare formativă, formularea feedbackului și reflecție în formarea profesorilor.",
+      "kind": "guide",
+      "source": "docs/seminar/ghid.md"
+    },
+    "prezentare/atelier.html": {
+      "alias": "prezentare/index.html"
+    },
+    "bibliografie/index.html": {
+      "title": "Bibliografie și resurse – GitHub pentru educație | CDA 2026 UVT",
+      "name": "Bibliografie și resurse",
+      "description": "Referințe pedagogice, cercetare, evaluarea contribuțiilor, GitHub și resursele atelierului.",
+      "kind": "guide",
+      "source": "05-resurse/bibliografie.md"
+    }
+  },
+  "catalog": {
+    "file": "materiale/index.html",
+    "title": "Materiale didactice, exerciții și resurse GitHub pentru educație",
+    "name": "Biblioteca de resurse GitHub pentru educație",
+    "description": "Consultați exerciții GitHub, modele de proiecte de lecție, fișe didactice, proiecte de aprofundare și ghiduri pentru educatori.",
+    "kind": "catalog"
+  },
+  "collections": {
+    "02-exercitii": "Exerciții practice",
+    "03-modele-didactice": "Modele didactice",
+    "04-proiecte-acasa": "Proiecte de aprofundare",
+    "05-resurse": "Ghiduri și resurse"
+  },
+  "reading": {
+    "titleSuffix": " – versiune de lectură",
+    "descriptionSuffix": " Citiți conținutul slide-urilor fără JavaScript."
+  },
+  "overrides": {
+    "05-resurse/github-skills.md": {
+      "description": "Exerciții interactive GitHub Skills pentru GitHub, Markdown, pull requests, conflicte și publicare cu GitHub Pages."
+    },
+    "05-resurse/pdf-markdown-ai.md": {
+      "description": "Ghid practic pentru conversia PDF în Markdown și reutilizarea materialelor cu instrumente de inteligență artificială."
+    }
+  }
+}

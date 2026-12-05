@@ -1,0 +1,23 @@
+{
+  "repository": "etamade-com/uvt-cda-github-pentru-educatie",
+  "baseUrl": null,
+  "index": true,
+  "name": "GitHub pentru educație",
+  "description": "Resurse educaționale deschise și atelier practic de utilizare GitHub pentru cadre didactice: Markdown, versionare, colaborare, GitHub Pages și inteligență artificială. CDA 2026 – Universitatea de Vest din Timișoara.",
+  "language": "ro",
+  "locale": "ro_RO",
+  "author": {
+    "name": "Adrian Marinescu",
+    "sameAs": [
+      "https://www.linkedin.com/in/adrian-marinescu-ch/"
+    ]
+  },
+  "publisher": {
+    "name": "ETAMADE",
+    "url": "https://etamade.ro/"
+  },
+  "contentLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Adrian Marinescu (ETAMADE), CDA 2026 – UVT. Materialele didactice originale: CC BY 4.0; siglele și materialele terților sunt excluse.",
+  "socialImage": null,
+  "verification": {}
+}

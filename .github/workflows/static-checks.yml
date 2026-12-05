@@ -1,0 +1,31 @@
+name: Static site checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - 'feat/static-discovery'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests
+      - name: Build production HTML
+        run: python3 tools/discovery.py --output "$RUNNER_TEMP/cda-static"
+      - name: Check JavaScript syntax
+        run: |
+          node --check docs/assets/site.js
+          node --check docs/assets/deck.js
+          node --check docs/assets/qr.js
+          node --check docs/assets/vendor/qrcode.js
+          node --test tests/test_qr.cjs
